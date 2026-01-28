@@ -38,18 +38,23 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="first_name">First Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="first_name" id="first_name" class="form-control @error('first_name') is-invalid @enderror" value="{{ old('first_name', $employee->first_name) }}" required>
-                                            @error('first_name')
+                                            <label for="full_name">Full Name <span class="text-danger">*</span></label>
+                                            <input type="text" name="full_name" id="full_name" class="form-control @error('full_name') is-invalid @enderror" value="{{ old('full_name', $employee->full_name) }}" required>
+                                            @error('full_name')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="last_name">Last Name <span class="text-danger">*</span></label>
-                                            <input type="text" name="last_name" id="last_name" class="form-control @error('last_name') is-invalid @enderror" value="{{ old('last_name', $employee->last_name) }}" required>
-                                            @error('last_name')
+                                            <label for="gender">Gender <span class="text-danger">*</span></label>
+                                            <select name="gender" id="gender" class="form-control @error('gender') is-invalid @enderror" required>
+                                                <option value="" {{ old('gender', $employee->gender) ? '' : 'selected' }}>Select Gender</option>
+                                                <option value="male" {{ old('gender', $employee->gender) == 'male' ? 'selected' : '' }}>Male</option>
+                                                <option value="female" {{ old('gender', $employee->gender) == 'female' ? 'selected' : '' }}>Female</option>
+                                                <option value="other" {{ old('gender', $employee->gender) == 'other' ? 'selected' : '' }}>Other</option>
+                                            </select>
+                                            @error('gender')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
@@ -80,18 +85,18 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="position">Position <span class="text-danger">*</span></label>
-                                            <input type="text" name="position" id="position" class="form-control @error('position') is-invalid @enderror" value="{{ old('position', $employee->position) }}" required>
-                                            @error('position')
+                                            <label for="dob">Date of Birth <span class="text-danger">*</span></label>
+                                            <input type="date" name="dob" id="dob" class="form-control @error('dob') is-invalid @enderror" value="{{ old('dob', $employee->dob) }}" required>
+                                            @error('dob')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="department">Department <span class="text-danger">*</span></label>
-                                            <input type="text" name="department" id="department" class="form-control @error('department') is-invalid @enderror" value="{{ old('department', $employee->department) }}" required>
-                                            @error('department')
+                                            <label for="national_id">National ID <span class="text-danger">*</span></label>
+                                            <input type="text" name="national_id" id="national_id" class="form-control @error('national_id') is-invalid @enderror" value="{{ old('national_id', $employee->national_id) }}" required>
+                                            @error('national_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
@@ -101,18 +106,28 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="salary">Salary <span class="text-danger">*</span></label>
-                                            <input type="number" name="salary" id="salary" class="form-control @error('salary') is-invalid @enderror" value="{{ old('salary', $employee->salary) }}" required min="0" step="0.01">
-                                            @error('salary')
+                                            <label for="department_id">Department <span class="text-danger">*</span></label>
+                                            <select name="department_id" id="department_id" class="form-control @error('department_id') is-invalid @enderror" required>
+                                                <option value="">Select Department</option>
+                                                @foreach($departments as $department)
+                                                    <option value="{{ $department->department_id }}" {{ old('department_id', $employee->department_id) == $department->department_id ? 'selected' : '' }}>{{ $department->department_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('department_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="hire_date">Hire Date <span class="text-danger">*</span></label>
-                                            <input type="date" name="hire_date" id="hire_date" class="form-control @error('hire_date') is-invalid @enderror" value="{{ old('hire_date', $employee->hire_date) }}" required>
-                                            @error('hire_date')
+                                            <label for="position_id">Position <span class="text-danger">*</span></label>
+                                            <select name="position_id" id="position_id" class="form-control @error('position_id') is-invalid @enderror" required>
+                                                <option value="">Select Position</option>
+                                                @foreach($positions as $position)
+                                                    <option value="{{ $position->position_id }}" {{ old('position_id', $employee->position_id) == $position->position_id ? 'selected' : '' }}>{{ $position->position_title }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('position_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
@@ -120,6 +135,20 @@
                                 </div>
 
                                 <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="employee_type">Employee Type <span class="text-danger">*</span></label>
+                                            <select name="employee_type" id="employee_type" class="form-control @error('employee_type') is-invalid @enderror" required>
+                                                <option value="">Select Employee Type</option>
+                                                <option value="full_time" {{ old('employee_type', $employee->employee_type) == 'full_time' ? 'selected' : '' }}>Full Time</option>
+                                                <option value="part_time" {{ old('employee_type', $employee->employee_type) == 'part_time' ? 'selected' : '' }}>Part Time</option>
+                                                <option value="contract" {{ old('employee_type', $employee->employee_type) == 'contract' ? 'selected' : '' }}>Contract</option>
+                                            </select>
+                                            @error('employee_type')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="status">Status <span class="text-danger">*</span></label>
@@ -133,6 +162,53 @@
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="hire_date">Hire Date <span class="text-danger">*</span></label>
+                                            <input type="date" name="hire_date" id="hire_date" class="form-control @error('hire_date') is-invalid @enderror" value="{{ old('hire_date', $employee->hire_date) }}" required>
+                                            @error('hire_date')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="phone_number">Phone Number</label>
+                                            <input type="text" name="phone_number" id="phone_number" class="form-control @error('phone_number') is-invalid @enderror" value="{{ old('phone_number', $employee->phone_number) }}">
+                                            @error('phone_number')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="address">Address</label>
+                                            <textarea name="address" id="address" class="form-control @error('address') is-invalid @enderror">{{ old('address', $employee->address) }}</textarea>
+                                            @error('address')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="profile_photo">Profile Photo</label>
+                                            <input type="file" name="profile_photo" id="profile_photo" class="form-control @error('profile_photo') is-invalid @enderror">
+                                            @error('profile_photo')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        @if($employee->profile_photo)
+                                            <div class="mt-2">
+                                                <img src="{{ asset('uploads/employees/' . $employee->profile_photo) }}" alt="Current Photo" width="100" height="100">
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
 

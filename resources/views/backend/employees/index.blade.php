@@ -42,16 +42,17 @@
                     {{ session('success') }}
                   </div>
                 @endif
-                
+
                 <table class="table table-bordered">
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
+                      <th>Full Name</th>
                       <th>Email</th>
+                      <th>Gender</th>
                       <th>Position</th>
                       <th>Department</th>
+                      <th>Employee Type</th>
                       <th>Status</th>
                       <th>Actions</th>
                     </tr>
@@ -59,12 +60,17 @@
                   <tbody>
                     @forelse($employees as $employee)
                     <tr>
-                      <td>{{ $employee->id }}</td>
-                      <td>{{ $employee->first_name }}</td>
-                      <td>{{ $employee->last_name }}</td>
+                      <td>{{ $employee->employee_id }}</td>
+                      <td>{{ $employee->full_name }}</td>
                       <td>{{ $employee->email }}</td>
-                      <td>{{ $employee->position }}</td>
-                      <td>{{ $employee->department }}</td>
+                      <td>{{ ucfirst($employee->gender) }}</td>
+                      <td>{{ $employee->position ? $employee->position->position_title : 'N/A' }}</td>
+                      <td>{{ $employee->department ? $employee->department->department_name : 'N/A' }}</td>
+                      <td>
+                        <span class="badge badge-info">
+                          {{ str_replace('_', ' ', ucwords($employee->employee_type, '_')) }}
+                        </span>
+                      </td>
                       <td>
                         <span class="badge badge-{{ $employee->status == 'active' ? 'success' : ($employee->status == 'inactive' ? 'warning' : 'danger') }} badge-pill">
                           {{ ucfirst($employee->status) }}
@@ -72,13 +78,13 @@
                       </td>
                       <td>
                         <div class="btn-group" role="group" aria-label="Employee Actions">
-                          <a href="{{ route('employees.show', $employee->id) }}\" class="btn btn-sm btn-outline-info" title="View">
+                          <a href="{{ route('employees.show', $employee->employee_id) }}" class="btn btn-sm btn-outline-info" title="View">
                             <i class="fas fa-eye"></i>
                           </a>
-                          <a href="{{ route('employees.edit', $employee->id) }}\" class="btn btn-sm btn-outline-warning" title="Edit">
+                          <a href="{{ route('employees.edit', $employee->employee_id) }}" class="btn btn-sm btn-outline-warning" title="Edit">
                             <i class="fas fa-edit"></i>
                           </a>
-                          <button type="button" class="btn btn-sm btn-outline-danger delete-employee-btn" title="Delete" data-id="{{ $employee->id }}" data-name="{{ $employee->first_name }} {{ $employee->last_name }}" data-email="{{ $employee->email }}">
+                          <button type="button" class="btn btn-sm btn-outline-danger delete-employee-btn" title="Delete" data-id="{{ $employee->employee_id }}" data-name="{{ $employee->full_name }}" data-email="{{ $employee->email }}">
                             <i class="fas fa-trash"></i>
                           </button>
                         </div>
@@ -86,12 +92,12 @@
                     </tr>
                     @empty
                     <tr>
-                      <td colspan="8" class="text-center">No employees found</td>
+                      <td colspan="9" class="text-center">No employees found</td>
                     </tr>
                     @endforelse
                   </tbody>
                 </table>
-                
+
                 <!-- Pagination -->
                 {{ $employees->links() }}
               </div>

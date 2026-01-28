@@ -9,25 +9,37 @@ class Employee extends Model
 {
     use HasFactory;
 
+    protected $primaryKey = 'employee_id';
+
     protected $fillable = [
-        'first_name',
-        'last_name',
+        'full_name',
+        'gender',
+        'dob',
+        'national_id',
         'email',
-        'phone',
-        'position',
-        'department',
-        'salary',
+        'phone_number',
+        'address',
         'hire_date',
+        'department_id',
+        'position_id',
+        'employee_type',
         'status',
+        'profile_photo',
     ];
 
     protected $casts = [
+        'dob' => 'date',
         'hire_date' => 'date',
-        'salary' => 'decimal:2',
     ];
 
-    public function getFullNameAttribute()
+    public function department()
     {
-        return $this->first_name . ' ' . $this->last_name;
+        return $this->belongsTo(Department::class, 'department_id', 'department_id');
+    }
+
+    public function position()
+    {
+        return $this->belongsTo(Position::class, 'position_id', 'position_id');
     }
 }
+

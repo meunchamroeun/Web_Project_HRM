@@ -22,4 +22,14 @@ class Department extends Model
     {
         return $this->description;
     }
+
+    public function positions()
+    {
+        return $this->hasMany(Position::class, 'department_id', 'department_id');
+    }
+
+    public function employees()
+    {
+        return $this->hasMany(Employee::class, 'department_id', 'department_id');
+    }
 }

@@ -11,4 +11,7 @@ Route::controller(DashboardController::class)->group(function () {
 
 Route::resource('employees', EmployeeController::class);
 
+// Redirect /employee to /employees for convenience
+Route::redirect('/employee', '/employees');
+
 Route::resource('/department',DepartmentController::class);

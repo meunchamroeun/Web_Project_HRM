@@ -37,7 +37,7 @@
                                 <a href="{{ route('employees.index') }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left"></i> Back to List
                                 </a>
-                                <button type="button" class="btn btn-danger delete-employee-btn" data-id="{{ $employee->id }}" data-name="{{ $employee->first_name }} {{ $employee->last_name }}" data-email="{{ $employee->email }}">
+                                <button type="button" class="btn btn-danger delete-employee-btn" data-id="{{ $employee->employee_id }}" data-name="{{ $employee->full_name }}" data-email="{{ $employee->email }}">
                                     <i class="fas fa-trash"></i> Delete Employee
                                 </button>
                             </div>
@@ -46,8 +46,8 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">ID:</label>
-                                        <p class="mb-0">{{ $employee->id }}</p>
+                                        <label class="text-muted">Employee ID:</label>
+                                        <p class="mb-0">{{ $employee->employee_id }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -65,14 +65,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">First Name:</label>
-                                        <p class="mb-0">{{ $employee->first_name }}</p>
+                                        <label class="text-muted">Full Name:</label>
+                                        <p class="mb-0">{{ $employee->full_name }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">Last Name:</label>
-                                        <p class="mb-0">{{ $employee->last_name }}</p>
+                                        <label class="text-muted">Gender:</label>
+                                        <p class="mb-0">{{ ucfirst($employee->gender) }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -99,14 +99,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">Position:</label>
-                                        <p class="mb-0">{{ $employee->position }}</p>
+                                        <label class="text-muted">Date of Birth:</label>
+                                        <p class="mb-0">{{ $employee->dob ? \Carbon\Carbon::parse($employee->dob)->format('M d, Y') : 'N/A' }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">Department:</label>
-                                        <p class="mb-0">{{ $employee->department }}</p>
+                                        <label class="text-muted">National ID:</label>
+                                        <p class="mb-0">{{ $employee->national_id }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -114,14 +114,59 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="text-muted">Salary:</label>
-                                        <p class="mb-0">${{ number_format($employee->salary, 2) }}</p>
+                                        <label class="text-muted">Department:</label>
+                                        <p class="mb-0">{{ $employee->department->department_name ?? 'N/A' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label class="text-muted">Position:</label>
+                                        <p class="mb-0">{{ $employee->position->position_title ?? 'N/A' }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label class="text-muted">Employee Type:</label>
+                                        <p class="mb-0">{{ ucfirst(str_replace('_', ' ', $employee->employee_type)) }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label class="text-muted">Hire Date:</label>
                                         <p class="mb-0">{{ \Carbon\Carbon::parse($employee->hire_date)->format('M d, Y') }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label class="text-muted">Phone Number:</label>
+                                        <p class="mb-0">{{ $employee->phone_number ?? 'N/A' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label class="text-muted">Address:</label>
+                                        <p class="mb-0">{{ $employee->address ?? 'N/A' }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label class="text-muted">Profile Photo:</label>
+                                        <div>
+                                            @if($employee->profile_photo)
+                                                <img src="{{ asset('uploads/employees/' . $employee->profile_photo) }}" alt="Profile Photo" width="100" height="100">
+                                            @else
+                                                <span class="text-muted">No photo uploaded</span>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
