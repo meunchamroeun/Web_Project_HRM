@@ -32,7 +32,7 @@
                             <h3 class="card-title">Edit Employee Details</h3>
                         </div>
                         <div class="card-body">
-                            <form action="{{ route('employees.update', $employee->id) }}" method="POST">
+                            <form action="{{ route('employees.update', $employee->employee_id) }}" method="POST">
                                 @csrf
                                 @method('PUT')
                                 <div class="row">

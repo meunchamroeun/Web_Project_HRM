@@ -15,7 +15,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{ route('dashboard.index') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('employee.index') }}">Employees</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('employees.index') }}">Employees</a></li>
                         <li class="breadcrumb-item active">View Employee</li>
                     </ol>
                 </div>
@@ -31,7 +31,7 @@
                         <div class="card-header">
                             <h3 class="card-title">Employee Details</h3>
                             <div class="card-tools">
-                                <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-primary">
+                                <a href="{{ route('employees.edit', $employee->employee_id) }}" class="btn btn-primary">
                                     <i class="fas fa-edit"></i> Edit Employee
                                 </a>
                                 <a href="{{ route('employees.index') }}" class="btn btn-secondary">
