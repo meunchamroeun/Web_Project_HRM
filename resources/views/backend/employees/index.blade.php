@@ -47,6 +47,7 @@
                   <thead>
                     <tr>
                       <th>ID</th>
+                      <th>Photo</th>
                       <th>Full Name</th>
                       <th>Email</th>
                       <th>Gender</th>
@@ -61,6 +62,15 @@
                     @forelse($employees as $employee)
                     <tr>
                       <td>{{ $employee->employee_id }}</td>
+                      <td>
+                        @if($employee->profile_photo)
+                          <img src="{{ asset('uploads/employees/' . $employee->profile_photo) }}" alt="{{ $employee->full_name }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;">
+                        @else
+                          <div style="width: 50px; height: 50px; background-color: #6c757d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                            {{ strtoupper(substr($employee->full_name, 0, 1)) }}
+                          </div>
+                        @endif
+                      </td>
                       <td>{{ $employee->full_name }}</td>
                       <td>{{ $employee->email }}</td>
                       <td>{{ ucfirst($employee->gender) }}</td>

@@ -41,5 +41,7 @@ class Employee extends Model
     {
         return $this->belongsTo(Position::class, 'position_id', 'position_id');
     }
+
+
 }
 

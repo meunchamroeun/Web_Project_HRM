@@ -32,7 +32,7 @@
                             <h3 class="card-title">Edit Employee Details</h3>
                         </div>
                         <div class="card-body">
-                            <form action="{{ route('employees.update', $employee->employee_id) }}" method="POST">
+                            <form action="{{ route('employees.update', $employee->employee_id) }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <div class="row">
@@ -199,16 +199,33 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="profile_photo">Profile Photo</label>
-                                            <input type="file" name="profile_photo" id="profile_photo" class="form-control @error('profile_photo') is-invalid @enderror">
-                                            @error('profile_photo')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        @if($employee->profile_photo)
-                                            <div class="mt-2">
-                                                <img src="{{ asset('uploads/employees/' . $employee->profile_photo) }}" alt="Current Photo" width="100" height="100">
+                                            <div class="input-group">
+                                                <div class="custom-file">
+                                                    <input type="file" name="profile_photo" id="profile_photo" class="custom-file-input @error('profile_photo') is-invalid @enderror" accept="image/*">
+                                                    <label class="custom-file-label" for="profile_photo">Choose file...</label>
+                                                </div>
                                             </div>
-                                        @endif
+                                            <small class="text-muted d-block mt-2">Accepted formats: JPEG, PNG, JPG, GIF (Max: 2MB)</small>
+                                            @error('profile_photo')
+                                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                                            @enderror
+
+                                            @if($employee->profile_photo)
+                                                <div class="mt-3">
+                                                    <label class="text-muted">Current Photo:</label>
+                                                    <div>
+                                                        <img id="current-photo" src="{{ asset('uploads/employees/' . $employee->profile_photo) }}" alt="Current Photo" style="max-width: 150px; max-height: 150px; border-radius: 4px; border: 1px solid #ddd; padding: 3px;">
+                                                    </div>
+                                                </div>
+                                            @endif
+
+                                            <div id="photo-preview-container" class="mt-3" style="display: none;">
+                                                <label class="text-muted">Preview:</label>
+                                                <div>
+                                                    <img id="photo-preview" src="" alt="Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 4px; border: 1px solid #28a745; padding: 3px;">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -230,3 +247,38 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    // Image preview functionality
+    document.getElementById('profile_photo').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const label = document.querySelector('.custom-file-label');
+
+        if (file) {
+            label.textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const preview = document.getElementById('photo-preview');
+                const container = document.getElementById('photo-preview-container');
+                const currentPhoto = document.getElementById('current-photo');
+                preview.src = event.target.result;
+                container.style.display = 'block';
+                if (currentPhoto) {
+                    currentPhoto.style.opacity = '0.5';
+                }
+            };
+            reader.readAsDataURL(file);
+        } else {
+            label.textContent = 'Choose file...';
+            document.getElementById('photo-preview-container').style.display = 'none';
+            const currentPhoto = document.getElementById('current-photo');
+            if (currentPhoto) {
+                currentPhoto.style.opacity = '1';
+            }
+        }
+    });
+</script>
+@endpush
+

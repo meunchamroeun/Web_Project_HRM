@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Position;
 use App\Models\Department;
@@ -14,36 +13,51 @@ class PositionSeeder extends Seeder
      */
     public function run(): void
     {
-        $departments = Department::all();
-
-        if ($departments->isEmpty()) {
-            $this->command->info('No departments found. Please seed departments first.');
-            return;
+        // Ensure departments exist first
+        if (Department::count() == 0) {
+            $this->call(DepartmentSeeder::class);
         }
 
         $positions = [
-            // Generic positions that can apply to multiple departments
-            ['position_title' => 'Manager', 'description' => 'Department Manager', 'level' => 'Senior', 'is_managerial' => true],
-            ['position_title' => 'Assistant Manager', 'description' => 'Assistant Department Manager', 'level' => 'Mid', 'is_managerial' => true],
-            ['position_title' => 'Team Lead', 'description' => 'Team Leader', 'level' => 'Mid', 'is_managerial' => true],
-            ['position_title' => 'Senior Officer', 'description' => 'Senior Level Officer', 'level' => 'Senior', 'is_managerial' => false],
-            ['position_title' => 'Officer', 'description' => 'Mid Level Officer', 'level' => 'Mid', 'is_managerial' => false],
-            ['position_title' => 'Junior Officer', 'description' => 'Entry Level Officer', 'level' => 'Junior', 'is_managerial' => false],
-            ['position_title' => 'Intern', 'description' => 'Internship Position', 'level' => 'Entry', 'is_managerial' => false],
+            [
+                'position_title' => 'Software Engineer',
+                'description' => 'Responsible for developing and maintaining software applications.',
+                'level' => 'Senior',
+                'department_id' => Department::first()->department_id,
+                'is_managerial' => false,
+            ],
+            [
+                'position_title' => 'Team Lead',
+                'description' => 'Leads a team of developers and coordinates project activities.',
+                'level' => 'Lead',
+                'department_id' => Department::first()->department_id,
+                'is_managerial' => true,
+            ],
+            [
+                'position_title' => 'HR Manager',
+                'description' => 'Manages human resources operations and personnel matters.',
+                'level' => 'Manager',
+                'department_id' => Department::where('department_name', 'Human Resources')->first()?->department_id ?? Department::first()->department_id,
+                'is_managerial' => true,
+            ],
+            [
+                'position_title' => 'Accountant',
+                'description' => 'Handles financial records and accounting operations.',
+                'level' => 'Senior',
+                'department_id' => Department::where('department_name', 'Finance')->first()?->department_id ?? Department::first()->department_id,
+                'is_managerial' => false,
+            ],
+            [
+                'position_title' => 'Marketing Specialist',
+                'description' => 'Develops and executes marketing strategies.',
+                'level' => 'Mid-Level',
+                'department_id' => Department::where('department_name', 'Marketing')->first()?->department_id ?? Department::first()->department_id,
+                'is_managerial' => false,
+            ],
         ];
 
-        foreach ($departments as $department) {
-            foreach ($positions as $position) {
-                Position::create([
-                    'position_title' => $position['position_title'],
-                    'description' => $position['description'] . ' - ' . $department->department_name,
-                    'level' => $position['level'],
-                    'department_id' => $department->department_id,
-                    'is_managerial' => $position['is_managerial'],
-                ]);
-            }
+        foreach ($positions as $position) {
+            Position::create($position);
         }
-
-        $this->command->info('Positions seeded successfully!');
     }
 }

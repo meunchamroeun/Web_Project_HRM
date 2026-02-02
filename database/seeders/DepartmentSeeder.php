@@ -13,14 +13,23 @@ class DepartmentSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = \Faker\Factory::create();
+        $departments = [
+            ['IT', 'Information Technology Department', 'Manages all IT infrastructure and software development'],
+            ['HR', 'Human Resources Department', 'Handles recruitment, employee relations, and HR policies'],
+            ['FIN', 'Finance Department', 'Manages financial operations and accounting'],
+            ['MKT', 'Marketing Department', 'Handles marketing campaigns and brand promotion'],
+            ['OPS', 'Operations Department', 'Oversees daily business operations'],
+            ['SALES', 'Sales Department', 'Manages sales activities and customer relationships'],
+            ['RND', 'Research & Development Department', 'Focuses on innovation and product development'],
+            ['ADM', 'Administration Department', 'Handles administrative functions'],
+        ];
 
-        for ($i = 1; $i <= 100; $i++) {
+        foreach ($departments as $index => $deptData) {
             DB::table('departments')->insert([
-                'department_code' => 'DEPT-' . str_pad($i, 3, '0', STR_PAD_LEFT),
-                'department_name' => $faker->unique()->company . ' Department',
-                'description'     => $faker->sentence(10),
-                'department_status'          => $faker->randomElement(['active', 'inactive']),
+                'department_code' => $deptData[0],
+                'department_name' => $deptData[1],
+                'description'     => $deptData[2],
+                'department_status' => 'active',
                 'created_at'      => now(),
                 'updated_at'      => now(),
             ]);

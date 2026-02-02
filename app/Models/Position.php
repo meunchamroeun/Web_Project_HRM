@@ -17,6 +17,7 @@ class Position extends Model
         'level',
         'department_id',
         'is_managerial',
+        'photo',
     ];
 
     protected $casts = [
@@ -32,4 +33,6 @@ class Position extends Model
     {
         return $this->hasMany(Employee::class, 'position_id', 'position_id');
     }
+
+
 }

@@ -32,7 +32,7 @@
                             <h3 class="card-title">Add New Employee</h3>
                         </div>
                         <div class="card-body">
-                            <form action="{{ route('employees.store') }}" method="POST">
+                            <form action="{{ route('employees.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-6">
@@ -198,10 +198,19 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="profile_photo">Profile Photo</label>
-                                            <input type="file" name="profile_photo" id="profile_photo" class="form-control @error('profile_photo') is-invalid @enderror">
+                                            <div class="input-group">
+                                                <div class="custom-file">
+                                                    <input type="file" name="profile_photo" id="profile_photo" class="custom-file-input @error('profile_photo') is-invalid @enderror" accept="image/*">
+                                                    <label class="custom-file-label" for="profile_photo">Choose file...</label>
+                                                </div>
+                                            </div>
+                                            <small class="text-muted d-block mt-2">Accepted formats: JPEG, PNG, JPG, GIF (Max: 2MB)</small>
                                             @error('profile_photo')
-                                                <div class="invalid-feedback">{{ $message }}</div>
+                                                <div class="invalid-feedback d-block">{{ $message }}</div>
                                             @enderror
+                                            <div id="photo-preview-container" class="mt-3" style="display: none;">
+                                                <img id="photo-preview" src="" alt="Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 4px;">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -224,3 +233,30 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    // Image preview functionality
+    document.getElementById('profile_photo').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const label = document.querySelector('.custom-file-label');
+
+        if (file) {
+            label.textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const preview = document.getElementById('photo-preview');
+                const container = document.getElementById('photo-preview-container');
+                preview.src = event.target.result;
+                container.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            label.textContent = 'Choose file...';
+            document.getElementById('photo-preview-container').style.display = 'none';
+        }
+    });
+</script>
+@endpush
+

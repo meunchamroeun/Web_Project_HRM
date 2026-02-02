@@ -86,7 +86,7 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="{{url('/department')}}" class="nav-link @yield('dpt_active')">
+                <a href="{{url('/departments')}}" class="nav-link @yield('dpt_active')">
                   <i class="far fa-circle nav-icon"></i>
                   <p>DepartmentList</p>
                 </a>
@@ -94,8 +94,8 @@
             </ul>
           </li>
 
-          <li class="nav-item">
-            <a href="#" class="nav-link">
+          <li class="nav-item @yield('pos_menu-open')">
+            <a href="#" class="nav-link @yield('pos_active')">
               <i class="nav-icon fas fa-circle"></i>
               <p>
               Position MGM
@@ -104,7 +104,7 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{url('/positions')}}" class="nav-link @yield('pos_active')">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Position</p>
                 </a>

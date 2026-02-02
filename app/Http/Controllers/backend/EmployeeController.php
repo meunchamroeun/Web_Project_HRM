@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\Department;
 use App\Models\Position;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class EmployeeController extends Controller
 {
@@ -47,11 +48,23 @@ class EmployeeController extends Controller
 
         $data = $request->except('profile_photo');
 
-        if ($request->hasFile('profile_photo')) {
-            $file = $request->file('profile_photo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/employees'), $filename);
-            $data['profile_photo'] = $filename;
+        // Handle file upload
+        if ($request->hasFile('profile_photo') && $request->file('profile_photo')->isValid()) {
+            try {
+                $file = $request->file('profile_photo');
+                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+
+                // Create directory if it doesn't exist
+                $uploadPath = public_path('uploads/employees');
+                if (!File::exists($uploadPath)) {
+                    File::makeDirectory($uploadPath, 0755, true);
+                }
+
+                $file->move($uploadPath, $filename);
+                $data['profile_photo'] = $filename;
+            } catch (\Exception $e) {
+                return redirect()->back()->with('error', 'Failed to upload image: ' . $e->getMessage());
+            }
         }
 
         Employee::create($data);
@@ -59,26 +72,25 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Employee created successfully.');
     }
 
-    public function show($id)
+    public function show(Employee $employee)
     {
-        $employee = Employee::with(['department', 'position'])->findOrFail($id);
+        $employee->load(['department', 'position']);
+        $departments = Department::where('department_status', 'active')->get();
+        $positions = Position::all();
 
-        return view('backend.employees.show', compact('employee'));
+        return view('backend.employees.show', compact('employee', 'departments', 'positions'));
     }
 
-    public function edit($id)
+    public function edit(Employee $employee)
     {
-        $employee = Employee::with(['department', 'position'])->findOrFail($id);
         $departments = Department::where('department_status', 'active')->get();
         $positions = Position::all();
 
         return view('backend.employees.edit', compact('employee', 'departments', 'positions'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Employee $employee)
     {
-        $employee = Employee::findOrFail($id);
-
         $request->validate([
             'full_name' => 'required|string|max:255',
             'gender' => 'required|in:male,female,other',
@@ -97,16 +109,28 @@ class EmployeeController extends Controller
 
         $data = $request->except('profile_photo');
 
-        if ($request->hasFile('profile_photo')) {
-            // Delete old photo if exists
-            if ($employee->profile_photo && file_exists(public_path('uploads/employees/' . $employee->profile_photo))) {
-                unlink(public_path('uploads/employees/' . $employee->profile_photo));
-            }
+        // Handle file upload
+        if ($request->hasFile('profile_photo') && $request->file('profile_photo')->isValid()) {
+            try {
+                // Delete old photo if exists
+                $uploadPath = public_path('uploads/employees');
+                if ($employee->profile_photo && File::exists($uploadPath . '/' . $employee->profile_photo)) {
+                    File::delete($uploadPath . '/' . $employee->profile_photo);
+                }
 
-            $file = $request->file('profile_photo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/employees'), $filename);
-            $data['profile_photo'] = $filename;
+                $file = $request->file('profile_photo');
+                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+
+                // Create directory if it doesn't exist
+                if (!File::exists($uploadPath)) {
+                    File::makeDirectory($uploadPath, 0755, true);
+                }
+
+                $file->move($uploadPath, $filename);
+                $data['profile_photo'] = $filename;
+            } catch (\Exception $e) {
+                return redirect()->back()->with('error', 'Failed to upload image: ' . $e->getMessage());
+            }
         }
 
         $employee->update($data);
@@ -114,13 +138,13 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Employee updated successfully.');
     }
 
-    public function destroy($id)
+    public function destroy(Employee $employee)
     {
-        $employee = Employee::findOrFail($id);
 
         // Delete profile photo if exists
-        if ($employee->profile_photo && file_exists(public_path('uploads/employees/' . $employee->profile_photo))) {
-            unlink(public_path('uploads/employees/' . $employee->profile_photo));
+        $uploadPath = public_path('uploads/employees');
+        if ($employee->profile_photo && File::exists($uploadPath . '/' . $employee->profile_photo)) {
+            File::delete($uploadPath . '/' . $employee->profile_photo);
         }
 
         $employee->delete();
