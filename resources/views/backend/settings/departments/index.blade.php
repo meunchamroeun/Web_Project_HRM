@@ -16,7 +16,7 @@
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item active">
-                <a href="{{url('/department/create')}}" class="btn btn-outline-primary">
+                <a href="{{url('/departments/create')}}" class="btn btn-outline-primary">
                   <i class="fas fa-plus-circle"></i> Add Department
                 </a>
             </ol>
