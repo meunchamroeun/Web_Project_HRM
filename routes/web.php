@@ -9,10 +9,21 @@ use App\Models\Employee;
 use App\Models\Department;
 use App\Models\Position;
 
+use App\Http\Controllers\LoginController;
+
 // Route Model Binding
 Route::model('employee', Employee::class);
 Route::model('department', Department::class);
 Route::model('position', Position::class);
+
+// Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login']);
+    Route::get('/register', [LoginController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [LoginController::class, 'register']);
+});
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::controller(DashboardController::class)->group(function () {
     Route::get('/', 'index')->name('dashboard.index');

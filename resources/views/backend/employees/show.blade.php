@@ -119,7 +119,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group mb-3">
                                                 <label class="text-muted">Date of Birth:</label>
-                                                <p class="mb-0">{{ $employee->dob ? \Carbon\Carbon::parse($employee->dob)->format('M d, Y') : 'N/A' }}</p>
+                                                <p class="mb-0">{{ $employee->dob?->format('d-m-Y') ?? 'N/A' }}</p>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
