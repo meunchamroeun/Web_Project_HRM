@@ -95,7 +95,7 @@
                             </div>
                             <!-- /.card-body -->
 
-                            <div class="card-footer text-right">
+                            <div class="card-footer text-right font-weight-bold">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="far fa-save"></i> SAVE
                                 </button>
